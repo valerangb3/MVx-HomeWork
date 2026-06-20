@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import ru.otus.cryptomvisample.features.favourites.Action
 import ru.otus.cryptomvisample.features.favourites.FavouriteCoinState
 import ru.otus.cryptomvisample.ui.theme.CryptomvisampleTheme
 import ru.otus.cryptomvisample.ui.theme.GreenUp
@@ -37,7 +38,7 @@ import ru.otus.cryptomvisample.ui.theme.TextSecondary
 fun FavoriteCard(
     favouriteCoin: FavouriteCoinState,
     modifier: Modifier = Modifier,
-    onToggleFavourite: (() -> Unit) = {}
+    onAction: ((Action) -> Unit) = {}
 ) {
     Card(
         modifier = modifier
@@ -81,7 +82,9 @@ fun FavoriteCard(
                 }
 
                 IconButton(
-                    onClick = onToggleFavourite,
+                    onClick = {
+                        onAction(Action.RemoveFavourite(favouriteCoin.id))
+                    },
                     modifier = Modifier.size(24.dp)
                 ) {
                     Icon(

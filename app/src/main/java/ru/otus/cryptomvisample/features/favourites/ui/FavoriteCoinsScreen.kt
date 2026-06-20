@@ -14,13 +14,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ru.otus.cryptomvisample.features.favourites.Action
 import ru.otus.cryptomvisample.features.favourites.FavouriteCoinState
 import ru.otus.cryptomvisample.ui.theme.TextPrimary
 
 @Composable
 fun FavoriteCoinsScreen(
     favoriteCoins: List<FavouriteCoinState>,
-    onToggleFavourite: (String) -> Unit,
+    onAction: (Action) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -62,7 +63,7 @@ fun FavoriteCoinsScreen(
                 items(favoriteCoins) { coin ->
                     FavoriteCard(
                         favouriteCoin = coin,
-                        onToggleFavourite = { onToggleFavourite(coin.id) },
+                        onAction = onAction,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
