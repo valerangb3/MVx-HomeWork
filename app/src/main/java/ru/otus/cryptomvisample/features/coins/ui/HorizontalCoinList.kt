@@ -10,12 +10,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import ru.otus.cryptomvisample.features.coins.Action
 import ru.otus.cryptomvisample.features.coins.CoinState
 
 @Composable
 fun HorizontalCoinList(
     coins: List<CoinState>,
-    onToggleFavourite: (String) -> Unit,
+    onToggleFavourite: (Action) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyRow(
@@ -28,7 +29,7 @@ fun HorizontalCoinList(
         items(coins) { coin ->
             CoinCard(
                 coin = coin,
-                onToggleFavourite = { onToggleFavourite(coin.id) },
+                onToggleFavourite = onToggleFavourite,
                 modifier = Modifier.width(100.dp)
             )
         }

@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import ru.otus.cryptomvisample.features.coins.Action
 import ru.otus.cryptomvisample.features.coins.CoinState
 import ru.otus.cryptomvisample.ui.theme.CryptomvisampleTheme
 import ru.otus.cryptomvisample.ui.theme.GreenUp
@@ -41,7 +42,7 @@ import ru.otus.cryptomvisample.ui.theme.TextSecondary
 fun CoinCard(
     coin: CoinState,
     modifier: Modifier = Modifier,
-    onToggleFavourite: (() -> Unit)? = null
+    onToggleFavourite: ((Action) -> Unit)? = null
 ) {
     Card(
         modifier = modifier
@@ -84,7 +85,7 @@ fun CoinCard(
                 
                 if (onToggleFavourite != null) {
                     IconButton(
-                        onClick = onToggleFavourite,
+                        onClick = { onToggleFavourite(Action.ToggleFavourite(coinId = coin.id)) },
                         modifier = Modifier.size(24.dp)
                     ) {
                         Icon(

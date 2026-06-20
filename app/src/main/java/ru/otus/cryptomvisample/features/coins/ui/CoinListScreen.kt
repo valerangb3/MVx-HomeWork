@@ -24,14 +24,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ru.otus.cryptomvisample.features.coins.Action
 import ru.otus.cryptomvisample.features.coins.CoinsScreenState
 import ru.otus.cryptomvisample.ui.theme.TextPrimary
 
 @Composable
 fun CoinListScreen(
     state: CoinsScreenState,
-    onHighlightMoversToggled: (Boolean) -> Unit,
-    onToggleFavourite: (String) -> Unit,
+    onAction: (Action) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -56,7 +56,9 @@ fun CoinListScreen(
             )
 
             FilterChip(
-                onClick = { onHighlightMoversToggled(!state.highlightMovers) },
+                onClick = {
+                    onAction(Action.HighlightMovers)
+                },
                 label = {
                     Text(
                         text = "Highlight Movers",
@@ -98,7 +100,7 @@ fun CoinListScreen(
                     item(span = { GridItemSpan(2) }) {
                         HorizontalCoinList(
                             coins = category.coins,
-                            onToggleFavourite = onToggleFavourite
+                            onToggleFavourite = onAction
                         )
                     }
                 } else {
@@ -114,7 +116,7 @@ fun CoinListScreen(
                         }
                         CoinCard(
                             coin = coin,
-                            onToggleFavourite = { onToggleFavourite(coin.id) },
+                            onToggleFavourite = onAction,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(start = start, end = end)
